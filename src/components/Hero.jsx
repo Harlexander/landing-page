@@ -60,7 +60,7 @@ export default function Hero() {
             <a href="#contact" className="btn btn-primary">
               Get Free Consultation
             </a>
-            <a href="#services" className="btn btn-outline">
+            <a href="#services" className="btn btn-outline-white">
               Our Services
             </a>
           </div>
