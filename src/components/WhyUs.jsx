@@ -1,33 +1,33 @@
-const reasons = [
+const principles = [
   {
     num: '01',
-    title: 'Experienced Team',
-    desc: 'Our consultants bring decades of combined experience across multiple industries and sectors in Nigeria and internationally.',
+    title: 'Senior-Led Engagements',
+    desc: 'Every client works directly with experienced consultants who understand multi-sector Nigerian operations.',
   },
   {
     num: '02',
-    title: 'Client-Centric Approach',
-    desc: 'We take time to understand your unique challenges and deliver personalized solutions that drive real results for your business.',
+    title: 'Built Around Your Operations',
+    desc: 'We adapt reporting and controls to fit how your business actually runs, rather than forcing rigid templates.',
   },
   {
     num: '03',
     title: 'Proven Track Record',
-    desc: 'Over 500 satisfied clients across various industries trust us with their accounting and business consulting needs.',
+    desc: 'From emerging SMEs to established logistics and industrial groups, our reputation is built on repeat trust.',
   },
   {
     num: '04',
-    title: 'Regulatory Compliance',
-    desc: 'We stay current with Nigerian regulations, IFRS standards, and tax laws to keep your business fully compliant.',
+    title: 'Current Statutory Alignment',
+    desc: 'We stay ahead of Nigeria Revenue Services (NRS) updates, Finance Act changes, and IFRS requirements so there are no compliance surprises.',
   },
   {
     num: '05',
-    title: 'Affordable Pricing',
-    desc: 'Quality consulting services at competitive rates. We offer flexible engagement models to suit businesses of all sizes.',
+    title: 'Transparent Engagement Terms',
+    desc: 'Clear scope and predictable retainers tailored to your company size and reporting cadence.',
   },
   {
     num: '06',
-    title: 'Ongoing Support',
-    desc: "We don't just consult and leave. Our team provides continuous support to ensure sustained business improvement.",
+    title: 'Continuity Beyond Delivery',
+    desc: 'We remain available for board reviews, tax queries, and staff onboarding long after initial setup.',
   },
 ];
 
@@ -35,19 +35,30 @@ export default function WhyUs() {
   return (
     <section className="why-us section" id="why-us">
       <div className="container">
-        <div className="section-header">
-          <span className="section-label">Why Choose Us</span>
-          <h2>The BACS Advantage</h2>
-          <p>What sets us apart from other consulting firms in Nigeria.</p>
-        </div>
-        <div className="why-us-grid">
-          {reasons.map(({ num, title, desc }) => (
-            <div className="why-card" key={num}>
-              <div className="why-number">{num}</div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </div>
-          ))}
+        <div className="approach-layout">
+          <div className="approach-intro">
+            <span className="section-kicker">Our Approach</span>
+            <h2 className="editorial-heading">Why organizations stay with BACS.</h2>
+            <p>
+              Reliable accounting is not just year-end compliance—it is the foundation for pricing,
+              hiring, credit, and growth decisions every month.
+            </p>
+            <a href="#contact" className="btn btn-secondary">
+              Discuss Your Needs
+            </a>
+          </div>
+
+          <ol className="approach-list">
+            {principles.map(({ num, title, desc }) => (
+              <li className="approach-item" key={num}>
+                <span className="approach-num">{num}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

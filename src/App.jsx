@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './App.css';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -11,24 +12,26 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import BackToTop from './components/BackToTop';
-import ScrollAnimations from './components/ScrollAnimations';
 
 function App() {
+  const [selectedService, setSelectedService] = useState('');
+
   return (
     <>
       <Navbar />
-      <Hero />
-      <About />
-      <Services />
-      <WhyUs />
-      <Gallery />
-      <Testimonials />
-      <CTA />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Services onSelectService={setSelectedService} />
+        <WhyUs />
+        <Gallery />
+        <Testimonials />
+        <CTA />
+        <Contact selectedService={selectedService} onServiceChange={setSelectedService} />
+      </main>
       <Footer />
       <WhatsAppFloat />
       <BackToTop />
-      <ScrollAnimations />
     </>
   );
 }

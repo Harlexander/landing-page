@@ -1,78 +1,49 @@
-import { useEffect, useRef } from 'react';
-
-const stats = [
-  { number: '500+', label: 'Clients Served' },
-  { number: '10+', label: 'Years Experience' },
-  { number: '98%', label: 'Client Satisfaction' },
+const metrics = [
+  { value: '10+ yrs', label: 'Accounting & advisory practice' },
+  { value: 'NRS / IFRS', label: 'Standards-aligned compliance' },
+  { value: 'Nationwide', label: 'Lagos practice, pan-Nigeria reach' },
 ];
 
 export default function Hero() {
-  const statsRef = useRef(null);
-  const animated = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !animated.current) {
-          animated.current = true;
-          statsRef.current?.querySelectorAll('.stat-number').forEach((counter) => {
-            const target = counter.textContent;
-            const num = parseInt(target);
-            if (isNaN(num)) return;
-            const suffix = target.replace(/[0-9]/g, '');
-            let current = 0;
-            const increment = num / 40;
-            const timer = setInterval(() => {
-              current += increment;
-              if (current >= num) {
-                counter.textContent = target;
-                clearInterval(timer);
-              } else {
-                counter.textContent = Math.floor(current) + suffix;
-              }
-            }, 30);
-          });
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (statsRef.current) observer.observe(statsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section className="hero" id="home">
-      <div className="hero-bg"></div>
-      <div className="container hero-content">
-        <div className="hero-text">
-          <span className="hero-badge">Trusted Business Consulting Partner</span>
-          <h1>
-            Expert Business &amp; Accounting{' '}
-            <span className="highlight">Consulting Solutions</span>
-          </h1>
-          <p>
-            Empowering Nigerian businesses with professional accounting, financial advisory, and
-            business consulting services. We help you navigate complex business landscapes with
-            confidence.
+      <div className="container hero-grid">
+        <div>
+          <span className="hero-eyebrow">Lagos, Nigeria &bull; Est. Practice</span>
+          <h1>Accounting, tax, and business advisory built for clarity.</h1>
+          <p className="hero-lead">
+            BACS Nigeria Ltd partners with growing enterprises and established institutions to
+            strengthen financial reporting, maintain Nigeria Revenue Services (NRS) compliance, and
+            train finance teams.
           </p>
-          <div className="hero-buttons">
-            <a href="#contact" className="btn btn-primary">
-              Get Free Consultation
+          <div className="hero-actions">
+            <a href="#contact" className="btn btn-gold">
+              Schedule a Consultation
             </a>
-            <a href="#services" className="btn btn-outline-white">
-              Our Services
+            <a href="#services" className="btn btn-outline-light">
+              View Practice Areas
             </a>
           </div>
-          <div className="hero-stats" ref={statsRef}>
-            {stats.map(({ number, label }) => (
-              <div className="stat" key={label}>
-                <span className="stat-number">{number}</span>
-                <span className="stat-label">{label}</span>
+          <dl className="hero-metrics">
+            {metrics.map(({ value, label }) => (
+              <div key={label}>
+                <dt className="metric-value">{value}</dt>
+                <dd className="metric-label">{label}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
+
+        <figure className="hero-figure">
+          <img
+            src="/image1.jpeg"
+            alt="BACS Nigeria Ltd accounting concepts training workshop"
+          />
+          <figcaption className="hero-figcaption">
+            <strong>Board &amp; Executive Training</strong>
+            <span>Lagos &amp; Nationwide</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
